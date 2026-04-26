@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+  <head>
+    <title>My website</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style3.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <h2>
+      This Contact page provides a simple and interactive way for visitors to
+      get in touch with me.
+    </h2>
+
+    <a
+      href="https://www.linkedin.com/in/
+      narththaky-raveeswaran-80a85a349/"
+      target="_blank"
+      class="linkedin-button"
+    >
+      Click here to view My LinkedIn Profile
+    </a>
+
+    <div class="container">
+      <div class="contact-card">
+        <h2>Contact Me</h2>
+
+        <form id="contactForm">
+          <div class="input-group">
+            <input type="text" id="name" placeholder="Your Name" />
+            <div class="error" id="nameError"></div>
+          </div>
+
+          <div class="input-group">
+            <input type="email" id="email" placeholder="Your Email" />
+            <div class="error" id="emailError"></div>
+          </div>
+
+          <div class="input-group">
+            <input type="text" id="subject" placeholder="Subject" />
+            <div class="error" id="subjectError"></div>
+          </div>
+
+          <div class="input-group">
+            <textarea
+              id="message"
+              rows="4"
+              placeholder="Your Message"
+            ></textarea>
+            <div class="error" id="messageError"></div>
+          </div>
+
+          <button type="submit">Send Message</button>
+
+          <p id="successMessage" class="success"></p>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      document
+        .getElementById("contactForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // Get values
+          let name = document.getElementById("name").value.trim();
+          let email = document.getElementById("email").value.trim();
+          let subject = document.getElementById("subject").value.trim();
+          let message = document.getElementById("message").value.trim();
+
+          let valid = true;
+
+          // Clear previous errors
+          document.getElementById("nameError").innerText = "";
+          document.getElementById("emailError").innerText = "";
+          document.getElementById("subjectError").innerText = "";
+          document.getElementById("messageError").innerText = "";
+
+          // Validation
+          if (name === "") {
+            document.getElementById("nameError").innerText = "Name is required";
+            valid = false;
+          }
+
+          if (email === "") {
+            document.getElementById("emailError").innerText =
+              "Email is required";
+            valid = false;
+          }
+
+          if (subject === "") {
+            document.getElementById("subjectError").innerText =
+              "Subject is required";
+            valid = false;
+          }
+
+          if (message === "") {
+            document.getElementById("messageError").innerText =
+              "Message is required";
+            valid = false;
+          }
+
+          // If valid
+          if (valid) {
+            document.getElementById("successMessage").innerText =
+              "Thank you! Your message has been submitted.";
+
+            document.getElementById("contactForm").reset();
+          }
+        });
+    </script>
+  </body>
+  <footer>
+    <p>&copy;2026 Narththaky.All Right Reserved.</p>
+  </footer>
+</html>
